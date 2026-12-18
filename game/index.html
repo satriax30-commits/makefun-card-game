@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duel — a card battle for the last light</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="table" aria-label="Lanternfall Duel card table">
+  <div id="topbar">
+    <div class="fighter" id="foe-box">
+      <div class="portrait foe-portrait" aria-hidden="true">🦋</div>
+      <div class="fighter-info">
+        <div class="fighter-name">VEX · the Moth King</div>
+        <div class="lifebar"><div class="lifefill foe-life" id="foe-life-fill"></div><span class="lifenums" id="foe-life-text"></span></div>
+        <div class="blockline" id="foe-block-line"></div>
+      </div>
+      <div class="intent" id="foe-intent" title="What Vex plans to do next"></div>
+    </div>
+    <div id="round-box">
+      <div id="turn-label">ROUND 1</div>
+      <div id="deck-counts"><span id="deck-num"></span> in deck · <span id="discard-num"></span> spent</div>
+    </div>
+    <div class="fighter" id="you-box">
+      <div class="fighter-info right">
+        <div class="fighter-name">WREN · Keeper of the Last Lantern</div>
+        <div class="lifebar"><div class="lifefill you-life" id="you-life-fill"></div><span class="lifenums" id="you-life-text"></span></div>
+        <div class="blockline" id="you-block-line"></div>
+      </div>
+      <div class="portrait you-portrait" aria-hidden="true">🏮</div>
+    </div>
+  </div>
+
+  <div id="foe-hand" class="hand foe-hand" aria-label="Vex's hand, face down"></div>
+
+  <div id="arena">
+    <div id="played-you" class="played" aria-label="Cards you played this turn"></div>
+    <div id="center-stage">
+      <div id="lantern" aria-hidden="true">🏮</div>
+      <div id="banner" role="status" aria-live="polite"></div>
+      <div id="ember-row" aria-label="Your ember">
+        <span class="ember-label">EMBER</span>
+        <span id="ember-pips"></span>
+      </div>
+    </div>
+    <div id="played-foe" class="played" aria-label="Cards Vex played"></div>
+  </div>
+
+  <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+
+  <div id="controls">
+    <button id="end-turn" type="button">END TURN ▸</button>
+    <button id="sound-toggle" type="button" aria-pressed="true">SOUND: ON</button>
+    <button id="restart" type="button">RESTART</button>
+  </div>
+
+  <div id="log" aria-label="Battle log"></div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="floaters"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
